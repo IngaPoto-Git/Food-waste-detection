@@ -46,7 +46,9 @@
 
     toast.loading('Processing image...');
 
-    const response = await fetch(`https://jr3-api.joaopferreira.me/api/detect`, {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 60000);
+    const response = await fetch(`http://localhost:8000/api/detect`, {
       method: 'POST',
       body: formData
     });

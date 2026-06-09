@@ -8,3 +8,4 @@ ultralytics
 uvicorn
 gunicorn
 opencv-python-headless
+onnxruntime
