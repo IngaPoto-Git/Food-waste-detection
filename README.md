@@ -1,26 +1,34 @@
-# Food Waste Detection in Canteen Plates using YOLOv11
+# Food Waste Detection on Canteen Plates using Deep Learning
 
-This is the open-source code for the article [Food Waste Detection in Canteen Plates using YOLOv11](https://www.mdpi.com/2076-3417/15/13/7137) (Published in MDPI) wrote by the students João Ferreira and Paulino Cerqueira and the corresponding author Jorge Ribeiro.
-The three authors of this article are from the Polytechnic Institute of Viana do Castelo (https://www.ipvc.pt)
+**Author:** Inga Poto | Student Number: 3936071 | University of the Western Cape
 
-## Screenshots
+## Overview
 
-Some screenshots of the App's interface:
+This project extends the food waste detection platform developed by Ferreira et al. (2025), which used YOLOv11 for plate-level food waste detection in canteen environments. This extension proposes and implements a YOLOv11 + EfficientNet ensemble model to improve classification accuracy, addressing the limitation of low confidence scores observed in the baseline system.
 
-![detection_example](https://github.com/user-attachments/assets/6b77c267-02c7-49f6-914a-4317b17ebe63)
-![detection_formula](https://github.com/user-attachments/assets/11b04ed8-fd3d-4237-82f3-062bcd543cbc)
+## Original Work
 
+- **Paper:** Food Waste Detection in Canteen Plates Using YOLOv11
+- **Authors:** João Ferreira, Paulino Cerqueira, Jorge Ribeiro
+- **Published:** Applied Sciences, 15(13), 7137, 2025
+- **Link:** https://www.mdpi.com/2076-3417/15/13/7137
 
+## My Contribution
 
-## Documentation
-- All the documentation for the UI is [here](./ui/README.md)
-- All the documentation for the backend is [here](./restapi/README.md)
+- Integrated EfficientNetB0 as a secondary classification model alongside YOLOv11
+- Trained EfficientNet on the expanded 85-category COCO dataset (862 images)
+- Exported EfficientNet to ONNX format for CPU-compatible deployment
+- Modified the FastAPI backend to route detected regions through the ensemble pipeline
+- Containerised the full ensemble system using Docker
+
+## How to Run
+
+```bash
+docker compose up --build -d
+```
+
+Then open: http://localhost:4173
 
 ## Dataset
-The dataset for this project is also publicly available at: https://universe.roboflow.com/project-eyfif/proj3-food-waste-detection
 
-## Start the project
-To start the project, you need to have docker and docker-compose installed on your machine. Then, you can run the following command:
-```bash
-docker-compose up --build -d
-```
+https://universe.roboflow.com/project-eyfif/proj3-food-waste-detection
