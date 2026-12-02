@@ -1,0 +1,4 @@
+Config,Accuracy,Precision,Recall,F1,N_objects
+YOLO,0.486,0.333,0.310,0.309,37
+EfficientNet,0.000,0.000,0.000,0.000,37
+Ensemble,0.405,0.333,0.274,0.284,37
